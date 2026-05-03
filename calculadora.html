@@ -1,63 +1,100 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-        <title> Trote Solidário </title>
-        <meta charset="UTF-8">
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <nav class="menu"> <!-- Menu de navegação -->
-            <div class="menu-container">
-                <a href="index.html" class="menu-logo"> Trote 2026 </a>
-                <ul class="lista">
-                    <li> <a href="index.html"> Início </a> </li>
-                    <li> <a href="introducao.html"> Introdução </a> </li>
-                    <li> <a href="formato.html"> Formato </a> </li>
-                    <li> <a href="equipes.html"> Equipes </a> </li>
-                    <li> <a href="provas.html"> Provas e Metas </a> </li>
-                    <li> <a href="integracao.html"> Integração </a> </li>
-                    <li> <a href="cronograma.html"> Cronograma </a> </li>
-                    <li> <a href="calculadora.html"> Calculadora </a> </li>
-                </ul>
-            </div>
-        </nav>
-        <main class="principal">
-          <section class="calculadora">
-            <h3>🧮Simulador de pontos</h3>
-            <div class="form-grid">
+<head>
+  <meta charset="UTF-8">
+  <title>Trote Solidario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="sidebar">
+      <h2>Trote Solidario</h2>
+      <img src="trote.png" alt="imagem facef">
+      <ul>
+        <li> <a href="index.html"> Início </a> </li>
+        <li> <a href="introducao.html"> Introdução </a> </li>
+        <li> <a href="formato.html"> Formato </a> </li>
+        <li> <a href="equipes.html"> Equipes </a> </li>
+        <li> <a href="provas.html"> Provas e Metas </a> </li>
+        <li> <a href="integracao.html"> Integração </a> </li>
+        <li> <a href="cronograma.html"> Cronograma </a> </li>
+        <li> <a href="calculadora.html"> Calculadora </a> </li>
+      </ul>
+    </nav>
+    <main class="content">
+     <section class="titulo">
+      <h1>Trote Solidario 2026</h1>
+      <img src="facef.png" alt="logo.unifacef">
+      <p>Colecionando memórias de Solidariedade</p>
+      </section>
+       <section>
+            <h3> Simulador de Metas Batidas </h3>
+            <div>
                 <div class="form-group">
-                <label>Arroz(5KG) - 10 pontos</label>
-                <input type="number" id="qtdeArroz" min="0">
+                    <label> Selecione a cor da equipe </label>
+                    <select id="cor">
+                        <option value="amarela"> Amarela </option>
+                        <option value="cinza"> Cinza </option>
+                        <option value="laranja"> Laranja </option>
+                        <option value="marron"> Marron </option>
+                        <option value="preta"> Preta </option>
+                        <option value="preta"> Rosa </option>
+                        <option value="preta"> Roxo </option>
+                        <option value="preta"> Verde </option>
+                        <option value="preta"> vermelho </option>
+                    </select>
                 </div>
                 <div class="form-group">
-                <label>Feijão(2KG) - 8 pontos</label> <!-- rotulo da caixa de entrada-->
-                <input type="number" id="qtdeFeijao" min="0"> <!--Caixinha de entrada-->
+                    <label> Kit de alimentação </label> <!-- rótulo da caixa de entrada -->
+                    <input type="number" id="kitAlimentacao" min="0"> <!-- caixa de entrada -->
                 </div>
+                <div class="form-group">
+                    <label> Suplemento </label> <!-- rótulo da caixa de entrada -->
+                    <input type="number" id="qtdeLatas" min="0"> <!-- caixa de entrada -->
+                </div>  
+                <div class="form-group">
+                    <label> Leite </label> <!-- rótulo da caixa de entrada -->
+                    <input type="number" id="qtdeLeites" min="0"> <!-- caixa de entrada -->
+                </div>
+                <div class="form-group">
+                    <label> Doação de sangue (30 doações) </label> <!-- rótulo da caixa de entrada -->
+                    <input type="number" id="qtdeDoacoes" min="0"> <!-- caixa de entrada -->
+                </div>  
             </div>
-            <button onclick="calcular()"> Calcular total da equipe</button><!--quando esse botao for clicado,a funçao calcular() sera chamada no javascript-->
+       </section> 
+       <section>
+        <h3> 🧮 Simulador de Pontos - Itens avulsos</h3>
+        <div class="form-grid"> 
+            <div class="form-group">
+                <label> Arroz (5kg) - 10 pts </label> <!-- rótulo da caixa de entrada -->
+                <input type="number" id="qtdeArroz" min="0"> <!-- caixa de entrada -->
+            </div> 
+            <div class="form-group">
+                <label> Feijão (2kg) - 8 pts </label>
+                <input type="number" id="qtdeFeijao" min="0">
+            </div> 
+            <div class="form-group">
+                <label> Óleo de Soja (900 Ml) - 4 pts </label>
+                <input type="number" id="qtdeOleo" min="0">
+            </div>     
+             <div class="form-group">
+                <label> Pacote de macarrão (500g) - 2 pts </label>
+                <input type="number" id="qtdeMacarrao" min="0">
+            </div>      
+        </div>
+       </section>
+       <section>
+            <!-- quando este botão for clicado, a função calcular() será chamada no JavaScript -->
+            <button onclick="calcular()"> Calcular Total da Equipe </button> 
             <div id="resultado" class="resultado-box">
-                Pontuaçao total: 0 pontos
+                Pontuação total: 0 pontos
             </div>
-          </section>
-        </main>
-        <footer>
+       </section>
+         <footer>
                 <p>Coordenação Trote Solidário 2026: trotesolidario@facef.br</p>
                 <p>Uni-FACEF - Centro Universitário Municipal de Franca</p>
         </footer>
-        <script> <!-- programar javascript--> 
-        function calcular(){
-            //Number é uma funçao que converte texto em numero
-            // recupera o valor informado no elemento com id qtdearroz
-            // JS é uma linguagem nao tipada (sem tipo de dados)
-            let qtdeArroz = Number(document.getElementById("qtdeArroz").value)
-            // recupera o valor informado no elemento com id qtdefeijao
-            let qtdeFeijao = Number(document.getElementById("qtdeFeijao").value)
-            //calcula o valor total dos produtos
-            let pontos = (qtdeArroz * 10) + (qtdeFeijao * 8)
-            //exibe o resultado para o usuario
-            document.getElementById("resultado").innerText = "Pontuaçao total: " + pontos
-
-        }
-        </script>
-    </body>
+    </main>
+  </div>
+</body>
 </html>
